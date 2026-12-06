@@ -1,0 +1,15 @@
+// Сумма первых n элементов массива
+sum(a: int[], n: int) returns s: int
+requires n >= 0
+ensures n >= 0
+{
+    var i: int = 0;
+    s = 0;
+    while (i < n) {
+        assert i >= 0;
+        s = s + a[i];
+        i = i + 1;
+    }
+    a[0] = s;
+    assume not (s < 0);
+}
